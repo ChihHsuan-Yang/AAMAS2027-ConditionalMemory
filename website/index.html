@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conditional Memory Utility | What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory</title>
-<meta name="description" content="A task-blind writer and paired with/without-memory evaluations under controlled context. On LongMemEval-V2 factual recall, answer-bearing task pairs gain +0.33 [+0.21, +0.46] more reward than matched controls within the same memory, and compressed representations gain less than Raw.">
+<title>What Should AI Agents Remember? | Conditional Memory Utility</title>
+<meta name="description" content="What should LLM agents remember? Paired experiments compare raw memories, summaries and structured records on later tasks and track their resource costs.">
 <meta name="author" content="Chih-Hsuan Yang, Anjir Ahmed Chowdhury, Feng Yan, Rajeev Thakur">
 <meta name="keywords" content="agent memory,long-term memory,counterfactual evaluation,memory utility,memory representation,LLM agents,LongMemEval-V2,Chih-Hsuan Yang,Bella Yang,Anjir Ahmed Chowdhury,Argonne National Laboratory,University of Houston">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -14,22 +14,23 @@
 <meta name="citation_author" content="Chowdhury, Anjir Ahmed">
 <meta name="citation_author" content="Yan, Feng">
 <meta name="citation_author" content="Thakur, Rajeev">
-<meta name="citation_publication_date" content="2026/10">
+<meta name="citation_publication_date" content="2026/11/02">
+<meta name="citation_arxiv_id" content="2611.03930">
 <meta name="citation_pdf_url" content="https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/paper.pdf">
 <link rel="canonical" href="https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Conditional Memory Utility">
-<meta property="og:title" content="What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory">
-<meta property="og:description" content="Paired with/without-memory evaluation under controlled context. Within the same memory, answer-bearing task pairs gain +0.33 more reward than matched controls; compressed representations gain less than Raw.">
+<meta property="og:title" content="What Should AI Agents Remember? | Conditional Memory Utility">
+<meta property="og:description" content="What should LLM agents remember? Paired experiments compare raw memories, summaries and structured records on later tasks and track their resource costs.">
 <meta property="og:url" content="https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/">
 <meta property="og:image" content="https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/assets/overview.webp">
 <meta property="og:image:alt" content="Paired with/without-memory evaluation and task-conditioned memory utility results.">
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What Is This Memory Useful For?">
-<meta name="twitter:description" content="Memory effects are task-conditioned: +0.33 ΔU for answer-bearing over matched-control tasks within the same memory; compressed memories gain less than Raw.">
+<meta name="twitter:title" content="What Should AI Agents Remember? | Conditional Memory Utility">
+<meta name="twitter:description" content="What should LLM agents remember? Paired experiments compare raw memories, summaries and structured records on later tasks and track their resource costs.">
 <meta name="twitter:image" content="https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/assets/overview.webp">
 <meta name="twitter:image:alt" content="The paired with/without-memory protocol and the headline contrast across runs and representations.">
 
@@ -51,6 +52,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid v
 .venue { margin:0 0 17px; color:var(--muted); font-size:13px; letter-spacing:.09em; text-transform:uppercase; }
 h1 { font:normal clamp(30px,3.3vw,46px)/1.13 Georgia,"Times New Roman",serif; letter-spacing:-.035em; margin:0 auto; max-width:1000px; text-wrap:balance; }
 .subtitle { margin:16px 0 24px; font-size:20px; line-height:1.4; color:var(--muted); text-wrap:balance; }
+.paper-title { margin:0 auto 12px; max-width:750px; line-height:1.45; font-size:16px; }
+.paper-title span { font-weight:600; }
 .authors { max-width:920px; margin:0 auto 7px; font-size:15px; line-height:1.9; }
 .au { white-space:nowrap; }
 .authors sup { margin-left:2px; }
@@ -156,16 +159,13 @@ footer.reading { padding-top:38px; padding-bottom:35px; font-size:12px; color:va
      }
     }
    ],
-   "sameAs": [
-    "https://github.com/ChihHsuan-Yang/AAMAS2027-ConditionalMemory",
-    "https://huggingface.co/datasets/AgentsSci/AAMAS2027-ConditionalMemory"
-   ],
-   "codeRepository": "https://github.com/ChihHsuan-Yang/AAMAS2027-ConditionalMemory",
-   "workExample": {
+   "sameAs": "https://arxiv.org/abs/2611.03930",
+   "identifier": "arXiv:2611.03930",
+   "isBasedOn": {
     "@id": "https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/#dataset"
    },
    "@id": "https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/#article",
-   "datePublished": "2026-10",
+   "datePublished": "2026-11-02",
    "encoding": {
     "@type": "MediaObject",
     "contentUrl": "https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/paper.pdf",
@@ -210,7 +210,7 @@ footer.reading { padding-top:38px; padding-bottom:35px; font-size:12px; color:va
    "@id": "https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/#webpage",
    "url": "https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/",
    "name": "What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory",
-   "description": "A task-blind writer and paired with/without-memory evaluations under controlled context measure how a memory's effect varies across future tasks.",
+   "description": "What should LLM agents remember? Paired experiments compare raw memories, summaries and structured records on later tasks and track their resource costs.",
    "inLanguage": "en",
    "about": {
     "@id": "https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/#article"
@@ -255,29 +255,35 @@ footer.reading { padding-top:38px; padding-bottom:35px; font-size:12px; color:va
 <header class="hero" id="top">
   <div class="venue-lockup">
     <img class="venue-logo" src="assets/venue.webp" width="307" height="166" alt="AAMAS 2027, Hanoi" fetchpriority="high">
-    <p class="venue-label"><span>Submitted to</span>AAMAS 2027<small>Preprint, October 2026</small></p>
+    <p class="venue-label"><span>Submitted to</span>AAMAS 2027<small>arXiv preprint, November 2026</small></p>
   </div>
-  <h1>What Is This Memory Useful For?</h1>
-  <p class="subtitle">Measuring Task-Conditioned Utility in Long-Term Agent Memory</p>
+  <h1>What Should AI Agents Remember?</h1>
+  <p class="subtitle">Which details survive compression, and when do they help an agent answer a later question?</p>
+  <p class="paper-title"><span>Companion paper</span> <a href="https://arxiv.org/abs/2611.03930">What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory</a></p>
   <p class="authors">
       <span class="au"><a class="aulink" href="https://chihhsuan-yang.github.io/" title="Chih-Hsuan (Bella) Yang — personal research homepage">Chih-Hsuan Yang</a><sup>1*</sup></span><span class="sep">, </span><span class="au">Anjir Ahmed Chowdhury<sup>2*</sup></span><span class="sep">, </span><span class="au">Feng Yan<sup>2</sup></span><span class="sep">, </span><span class="au">Rajeev Thakur<sup>1</sup></span>
     </p>
-  <p class="affiliations"><span><sup>1</sup> Argonne National Laboratory</span><span><sup>2</sup> University of Houston</span><span><sup>*</sup> Equal contribution</span></p>
+  <p class="affiliations"><span><sup>1</sup> Argonne National Laboratory</span><span><sup>2</sup> University of Houston</span><span><sup>*</sup> Equal contribution</span><span>Correspondence: <a href="mailto:bellayang@anl.gov">Chih-Hsuan Yang</a></span></p>
   <nav class="resources" aria-label="Paper resources">
     <a class="resource" href="paper.pdf" aria-label="Paper — PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h4M10 12h5M10 16h5"/></svg>Paper</a>
 
 <a class="resource" href="https://github.com/ChihHsuan-Yang/AAMAS2027-ConditionalMemory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg>Code</a>
-<a class="resource" href="https://huggingface.co/datasets/AgentsSci/AAMAS2027-ConditionalMemory" aria-label="Dataset"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>Dataset</a>
+<a class="resource" href="https://huggingface.co/datasets/AgentsSci/AAMAS2027-ConditionalMemory" aria-label="Dataset"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>Data</a>
+    <a class="resource" href="#cite">Cite</a>
   </nav>
 </header>
 <main id="main">
+  <section class="reading" aria-labelledby="decision-title">
+    <h2 id="decision-title">Storing a page visit for a future question</h2>
+    <p>A page visit can contain the answer to a question an agent has yet to see. If the agent stores only a summary, will it still have the detail it needs? We compare how the same reader answers a later question with and without the stored experience, then repeat the comparison for different questions and ways of storing the memory.</p>
+  </section>
   <section class="overview" id="finding" aria-label="Research overview">
     <figure>
       <a class="figure-link" href="assets/overview.webp" aria-label="Open the overview figure at full resolution">
         <img src="assets/overview.webp" width="1080" height="672" alt="Left: the protocol. A page-visit memory is written once by a task-blind writer and frozen; a frozen reader answers the same later task with identical filler, with and without the memory, and the reward difference is Delta U; repeating this gives a task-wise utility profile with a cost ledger. Right, top: answer-bearing minus matched-control Delta U is positive in the original run (+0.33), a new session with random position (+0.50) and under a second reader (+0.60). Right, bottom: Raw gains about +0.35 on answer-bearing cells, while Summary and Structured stay near zero, at their own length and at a fixed total context." fetchpriority="high">
       </a>
       <a class="figure-full" href="assets/overview.webp">View full-size figure ↗</a>
-      <figcaption>A memory has no single usefulness. Its effect depends on the task it meets.<span class="figure-note">Left: the paired with/without-memory protocol. Right: answer-bearing minus matched-control ΔU across runs, and bearing-cell ΔU by representation; 95% intervals.</span></figcaption>
+      <figcaption>On single-call factual recall, the same page visit helped more when it contained the answer to the later question.<span class="figure-note">The upper panel compares answer-bearing and matched-control tasks within memories. The lower panel compares representations on answer-bearing cells at their own length (135 cells) and fixed total context (77 cells). Intervals are 95%. See <a href="https://arxiv.org/html/2611.03930v1#S5.F3">Figure 3</a> for the analysis and exclusions.</span></figcaption>
     </figure>
   </section>
   <section class="reading" id="abstract" aria-labelledby="abstract-title">
@@ -286,24 +292,30 @@ footer.reading { padding-top:38px; padding-bottom:35px; font-size:12px; color:va
     <p>On single-call factual-recall tasks built from LongMemEval-V2 web-agent memories, the same memory helps more when it contains information needed for the answer. Its mean paired reward gain on these answer-bearing task pairs exceeds that on matched-control pairs by +0.33 (95% interval +0.21 to +0.46). The tested task-blind summaries and structured records yield smaller gains than Raw, including at fixed total context; a budget sweep is consistent with retention of answer-bearing content contributing to the difference. The bearing–control contrast remains positive in a new session with randomized memory position and under a second reader, although individual memory–task labels change. Generic retrieval performs above chance but misses most screen-defined answer-bearing memories. The factual-recall gains do not extend to the tested software-engineering and scientific-coding benchmarks, where even raw memories have no measurable effect. We provide a public, versioned <a href="https://huggingface.co/datasets/AgentsSci/AAMAS2027-ConditionalMemory">Conditional Memory Utility Dataset</a> of paired measurements and costs. The practical takeaway is to evaluate memory compression by the task utility it preserves alongside its costs. Task-conditioned measurements make this comparison possible; their stability must also be checked.</p>
   </section>
   <section class="reading" id="summary" aria-labelledby="about-title">
-    <h2 id="about-title">What is a stored memory useful for?</h2>
-    <p>A writer stores each past page visit without ever seeing a future task; later, a frozen reader answers each question twice with identical context, once with the memory and once without it. On LongMemEval-V2 factual-recall tasks, the effect is strongly task-conditioned: within the same memory, answer-bearing task pairs gain +0.33 more reward than matched controls, and the contrast stays positive across sessions, positions and readers. Task-blind summaries and structured records gain less than the raw text, even at a fixed total context, and generic retrieval finds answer-bearing memories far above chance but misses most of them.</p>
-    <p class="detail-links"><a href="https://github.com/ChihHsuan-Yang/AAMAS2027-ConditionalMemory/blob/main/docs/REPRODUCIBILITY.md">Experiment reproduction guide ↗</a><a href="https://github.com/ChihHsuan-Yang/AAMAS2027-ConditionalMemory/blob/main/docs/PAPER_ARTIFACT_MAP.md">Paper-to-artifact map ↗</a><a href="https://huggingface.co/datasets/AgentsSci/AAMAS2027-ConditionalMemory">Dataset on Hugging Face ↗</a></p>
+    <h2 id="about-title">Evaluating memory compression and retrieval</h2>
+    <p>On LongMemEval-V2, the tested summaries and structured records preserved less reward gain than raw page visits, even when total context length was matched. Generic retrieval missed most of the memories marked as answer-bearing by the study’s screen. The screen uses the known answer for evaluation. A deployed retriever must select memories before it knows that answer.</p>
+    <p>On the tested SciCode and SWE-bench Verified tasks, even raw memory produced no measurable benefit. To evaluate a memory system, compare later task outcomes within a task family and record the resources used to form and expose each memory. Check the stability of individual memory–task measurements across readers and sessions.</p>
+    <p>Use the dataset to reproduce paired reward differences or study costs by experimental condition. Records include replicates. <a href="https://huggingface.co/datasets/AgentsSci/AAMAS2027-ConditionalMemory#license-and-reuse">Per-source terms and withheld-text notices</a> apply.</p>
+    <p class="detail-links"><a href="https://github.com/ChihHsuan-Yang/AAMAS2027-ConditionalMemory/blob/main/docs/REPRODUCIBILITY.md">Experiment reproduction guide ↗</a><a href="https://github.com/ChihHsuan-Yang/AAMAS2027-ConditionalMemory/blob/main/docs/RELEASE_COVERAGE.md">Release coverage by figure and table ↗</a><a href="https://huggingface.co/datasets/AgentsSci/AAMAS2027-ConditionalMemory">Dataset on Hugging Face ↗</a></p>
+  </section>
+  <section class="reading" aria-labelledby="related-title">
+    <h2 id="related-title">Related research</h2>
+    <p><a href="https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/">Wrong but Useful</a> asks which messages help another agent solve the current problem. This study asks which information survives for a later task. Explore both alongside work on role assignment and critique uptake in <a href="https://chihhsuan-yang.github.io/projects/#agent-design">four design choices for AI agents</a>.</p>
   </section>
   <section class="reading citation" id="cite" aria-labelledby="cite-title">
     <div class="section-heading"><h2 id="cite-title">Citation</h2><a href="citation.bib">Download BibTeX ↗</a></div>
-    <p>Chih-Hsuan Yang, Anjir Ahmed Chowdhury, et al. <em>Preprint, 2026.</em><br><a href="paper.pdf">paper.pdf</a></p>
+    <p>Chih-Hsuan Yang, Anjir Ahmed Chowdhury, Feng Yan and Rajeev Thakur (2026). <em>What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory</em>. <a href="https://arxiv.org/abs/2611.03930">arXiv:2611.03930</a>.</p>
     <details>
       <summary>BibTeX</summary>
       <pre id="bibtex"><code>@misc{yang2026memoryuseful,
-    title = "What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory",
-    author = "Yang, Chih-Hsuan  and
-      Chowdhury, Anjir Ahmed  and
-      Yan, Feng  and
-      Thakur, Rajeev",
-    month = oct,
-    year = "2026",
-    note = "Preprint"
+  title         = {What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory},
+  author        = {Yang, Chih-Hsuan and Chowdhury, Anjir Ahmed and Yan, Feng and Thakur, Rajeev},
+  year          = {2026},
+  month         = nov,
+  eprint        = {2611.03930},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.03930}
 }</code></pre>
       <button type="button" class="copy" data-copy="bibtex">Copy BibTeX</button><span class="copy-status" role="status" aria-live="polite"></span>
     </details>

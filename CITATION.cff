@@ -19,7 +19,6 @@ authors:
 repository-code: "https://github.com/ChihHsuan-Yang/AAMAS2027-ConditionalMemory"
 url: "https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/"
 date-released: "2026-10-30"
-# Preprint, not accepted. When the arXiv record exists, add: identifiers: [{type: other, value: "arXiv:XXXX.XXXXX"}]
 preferred-citation:
   type: report
   title: "What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory"
@@ -33,8 +32,12 @@ preferred-citation:
     - family-names: Thakur
       given-names: Rajeev
   year: 2026
-  month: 10
-  notes: "Preprint"
+  month: 11
+  url: "https://arxiv.org/abs/2611.03930"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.03930"
+  notes: "arXiv preprint"
 references:
   - type: data
     title: "Conditional Memory Utility Dataset"

@@ -1,23 +1,22 @@
-# What Is This Memory Useful For?
+# What Should AI Agents Remember?
 
-### Measuring Task-Conditioned Utility in Long-Term Agent Memory
+**Companion paper.** [What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory](https://arxiv.org/abs/2611.03930) (2026 preprint).
 
-[**Project page**](https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/) ·
-[**Paper (PDF)**](website/paper.pdf) ·
-[**Dataset**](https://huggingface.co/datasets/AgentsSci/AAMAS2027-ConditionalMemory)
+[Paper](https://arxiv.org/abs/2611.03930) · [PDF](website/paper.pdf) · [Project page](https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/) · [Dataset](https://huggingface.co/datasets/AgentsSci/AAMAS2027-ConditionalMemory) · [Citation](#citation)
 
 Chih-Hsuan Yang\*, Anjir Ahmed Chowdhury\*, Feng Yan, Rajeev Thakur  
 Argonne National Laboratory · University of Houston  
-\* equal contribution
+\* equal contribution. Corresponding author: Chih-Hsuan Yang.
 
 ---
 
 ## Overview
 
-A long-horizon agent keeps more experience than any future task needs, so it must decide
-which experiences to retain, retrieve and expose. A single importance score hides how a
-memory's effect changes from one future task to the next. This repository measures that
-effect directly.
+A long-running agent must choose what to keep before it knows which detail the next task will require.
+This repository lets you compare raw page visits with summaries and structured records, measure how
+they change later task scores, and inspect costs under the same experimental condition. Start with the
+[offline reproduction](#reproduce-the-headline-numbers-seconds-no-endpoint-no-downloads) or use the
+[release coverage map](docs/RELEASE_COVERAGE.md) to find a particular comparison.
 
 For a memory `m` and a later task `t`, a frozen reader answers `t` twice with identical
 context filler, once with `m` and once without. The memory was written by a **task-blind**
@@ -35,14 +34,15 @@ A cost ledger records what each memory cost to form, store, retrieve and expose.
 |---|---|
 | Effects are task-conditioned | Within the same memory, answer-bearing task pairs gain **+0.33** [+0.21, +0.46] more reward than matched-control pairs (60 memories, 1,157 cells) |
 | Direction is robust | Contrast stays positive in a new session with randomized position (+0.50) and under a second reader (+0.60); magnitudes and per-pair labels change |
-| Answers are sparse | Of 1,889 memory units, 165 bear on at least one of 75 screened tasks; the median bears on one task at every screen cap |
+| Answers are sparse | Of 1,889 memory units, 165 bear on at least one of 75 screened tasks; among units bearing on any task, the median bears on one at every tested screen cap |
 | Compression gains less | Task-blind Summary and Structured gain less than Raw, including at a fixed total context (Raw +0.35, Summary +0.04, Structured +0.01) |
 | Retrieval misses most | Dense retrieval recall@10 of answer-bearing units is 0.40, against about 0.01 by chance |
 | No effect on code benchmarks | On SciCode and SWE-bench Verified, memories show no measurable effect even in raw form |
 
 Scope: single-call factual recall with deterministically scored questions. No claim is made
-about procedural memory, acting agents, or a trained retention policy. See the paper for the
-full list of limitations.
+about procedural memory, acting agents, or a trained retention policy. See [§6 and Supplement S9](https://arxiv.org/html/2611.03930v1#S6) for limitations.
+
+For the related question of which messages to share during a task, see [Wrong but Useful](https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/). Both are part of [four design choices for AI agent systems](https://chihhsuan-yang.github.io/projects/#agent-design).
 
 ---
 
@@ -239,14 +239,18 @@ The remaining files in `docs/` are working notes kept for provenance.
 
 ## Citation
 
-Machine-readable metadata: [`CITATION.cff`](CITATION.cff); BibTeX for the paper and the dataset: [`CITATION.bib`](CITATION.bib). The paper is a preprint (not accepted); an arXiv identifier will be added after deposit.
+Machine-readable citation metadata is in [CITATION.cff](CITATION.cff). [CITATION.bib](CITATION.bib) contains separate paper and dataset entries.
 
 ```bibtex
 @misc{yang2026memoryuseful,
-  title  = {What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory},
-  author = {Yang, Chih-Hsuan and Chowdhury, Anjir Ahmed and Yan, Feng and Thakur, Rajeev},
-  year   = {2026},
-  note   = {Preprint}
+  title         = {What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory},
+  author        = {Yang, Chih-Hsuan and Chowdhury, Anjir Ahmed and Yan, Feng and Thakur, Rajeev},
+  year          = {2026},
+  month         = nov,
+  eprint        = {2611.03930},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.03930}
 }
 ```
 
