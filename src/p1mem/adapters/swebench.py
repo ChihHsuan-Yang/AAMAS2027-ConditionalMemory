@@ -1,7 +1,7 @@
 """SWE-bench Verified adapter: past solved issues as memories for later issues.
 
 Selected as the BEAM replacement on 2026-09-30. The verdict and every
-measurement behind it are in ``docs/SWEBENCH_FEASIBILITY.md``; this module is
+measurement behind it are in ``docs/SWEBENCH_MULTIREPO.md``; this module is
 the implementation of the design that verdict fixed.
 
 The scientific object is unchanged:
@@ -59,7 +59,7 @@ data : https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified
        sha256 a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd
        500 rows. NOTE: the HF dataset carries NO licence tag; the binding terms
        are the upstream repositories' (98.0% permissive) plus MIT on the
-       harness. See ``docs/SWEBENCH_FEASIBILITY.md``.
+       harness. See ``docs/SWEBENCH_MULTIREPO.md``.
 code : https://github.com/SWE-bench/SWE-bench  (MIT)
 paper: arXiv 2310.06770
 """

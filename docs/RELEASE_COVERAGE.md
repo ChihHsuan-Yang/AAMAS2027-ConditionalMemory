@@ -125,11 +125,7 @@ PY
 python scripts/x2_analyze_fixed_context.py <path printed above>     # ends: VERDICT: COUNTS_MATCH_PAPER
 ```
 
-Still to do: add the follow-up conditions and counts to the dataset's `docs/CONDITIONS.md`, and
-add committed scripts for the x1 and x3 recomputations.
-
-The x1 and x3 analyses used for the checks above are short recomputations; committed scripts for
-them (as for `x2_analyze_fixed_context.py`) are still to be added.
+The follow-up files are separate from the overview table. The package includes a standalone recomputation script for x2. For x1 and x3, the row files and summaries give the inputs and outputs.
 
 ## SciCode and SWE-bench gaps
 

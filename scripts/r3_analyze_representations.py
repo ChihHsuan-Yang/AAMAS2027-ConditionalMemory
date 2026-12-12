@@ -101,7 +101,7 @@ def cluster_bootstrap_paired(units: dict[Any, list[float]], *, n_boot: int = 100
                              seed: int = 20260930) -> dict:
     """Bootstrap resampling whole CLUSTERS (tasks or episodes), not rows.
 
-    docs/CONTRAST_FRAMING.md: a third of all cells sit on ten tasks, so a
+    docs/SCREENED_RESULT.md: a third of all cells sit on ten tasks, so a
     cell-level interval treats repeated views of one task as independent draws.
     """
     keys = sorted(units, key=str)

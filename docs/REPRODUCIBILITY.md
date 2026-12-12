@@ -145,6 +145,6 @@ x1 contrast +0.497 [+0.37, +0.63]; x3 recall@10 0.403 for dense chunks.
 
 ## 7. Paper source
 
-The release manuscript source is [`../manuscript/`](../manuscript/) and its PDF is `website/paper.pdf`.
+The release manuscript source is [in the manuscript directory](../manuscript/) and the [public PDF](../website/paper.pdf) includes the supplement.
 The macros under `manuscript/macros/` record the numbers; the scripts named in their comments are not in
-this repository. `paper/` is an older snapshot (see `paper/README.md`).
+this repository.

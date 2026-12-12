@@ -829,7 +829,7 @@ def main() -> int:
           f"{ca['n_tasks_holding_half_the_cells']} tasks; max {ca['max_cells_on_one_task']}")
 
     # ---- CLUSTERED GOVERNS: flag any contrast where the two disagree ----
-    # Policy (docs/CONTRAST_FRAMING.md): if the task-clustered CI and the
+    # Policy (docs/SCREENED_RESULT.md): if the task-clustered CI and the
     # cell-level p disagree, the CLUSTERED one governs. Detecting the
     # disagreement automatically means it cannot be quietly not-noticed.
     disagree = {}
@@ -845,7 +845,7 @@ def main() -> int:
                 "task_clustered_ci": v.get("task_clustered_ci"),
                 "clustered_calls_it_significant": bool(excl),
                 "GOVERNING": "task_clustered",
-                "_rule": "docs/CONTRAST_FRAMING.md: when they disagree the clustered "
+                "_rule": "docs/SCREENED_RESULT.md: when they disagree the clustered "
                          "interval governs; report both, lead with the conservative one.",
             }
     report["clustered_vs_cell_level_disagreements"] = disagree
@@ -869,7 +869,7 @@ def main() -> int:
                   f"{b['rate']:.4f}  CI {[round(x,4) for x in b['wilson_ci']]}")
     report["_unscreened_comparator"] = {
         "handwritten_all_cells": 0.7850, "official_all_cells": 0.8375,
-        "source": "docs/SUBAGENT_J_DIAGNOSTIC.md section 3 table"}
+        "source": "docs/SCREENED_RESULT.md section 3 table"}
 
     # ---- MECHANICAL READING RULES ----
     # Where a ruling can be made mechanical, make it mechanical: a rule a human
@@ -880,7 +880,7 @@ def main() -> int:
           for st in STRATA}
     bear, rand = bf.get("BEARING"), bf.get("RANDOM")
     stop = {
-        "_rule": "docs/CONTRAST_FRAMING.md / K report section 16: if BEARING's "
+        "_rule": "docs/SCREENED_RESULT.md / K report section 16: if BEARING's "
                  "both-arms-fail is not MATERIALLY below RANDOM's, the instrument "
                  "cannot detect anything and THAT is the headline. Committed before "
                  "results existed so it cannot be softened after seeing them.",

@@ -45,8 +45,8 @@ from what is written — itself a defect.
 | # | Claim | Location | Evidence | Scope | Verdict |
 |---|---|---|---|---|---|
 | 1 | "deterministic WITHIN a session, NOT ACROSS sessions" | `MODEL_ARMS.md` §"🔴 gpt-oss-120b is deterministic WITHIN…" | 1,124-row re-issue, both readers | **(c)** | ✅ the reference statement |
-| 2 | Defect #25 entry | `DEFECT_REGISTER.md` | same | **(c)** | ✅ |
-| 3 | Defect #21, #22 entries | `DEFECT_REGISTER.md` | 0/8 and 0/12 regeneration vs ground truth | **(c)** | ✅ |
+| 2 | Defect #25 entry | `INVALID_AND_SUPERSEDED.md` | same | **(c)** | ✅ |
+| 3 | Defect #21, #22 entries | `INVALID_AND_SUPERSEDED.md` | 0/8 and 0/12 regeneration vs ground truth | **(c)** | ✅ |
 | 4 | "The endpoint drifted between 09-29 and 09-30… Within a session it is exactly deterministic" | `README.md` §12 of the caveat list | cross-session probe, 12 calls | **(c)** | ✅ names both scopes |
 | 5 | "The Raw arm and the new arms were measured on DIFFERENT DAYS" | `REPRESENTATION_RESULT.md` | 302/570 text differ; same-session re-contrast at n=99 | **(c)** | ✅ model entry: sizes the drift AND re-runs the contrast |
 | 6 | Same, restated for consumers | `docs/hf_card/README.md` §"the WITHOUT arm renders byte-identical context…" | same | **(c)** | ✅ |
@@ -61,14 +61,14 @@ from what is written — itself a defect.
 |---|---|---|---|---|---|
 | 11 | **A/A determinism 248/248** | `MODEL_ARMS.md`; `READER_TRANSFER_RESULT.md`; `WRITER_FACTORIAL_RESULT.md`; `writer_factorial_controls.json`; `reader_transfer_controls.json` | WITHOUT-arm pairs **inside one run**, 54–178 s apart (gpt-oss) / 608–1,699 s (Gemma) | **(b)** | now says *within-session*, with the measured intra-pair gap |
 | 12 | "the endpoint IS deterministic at temperature 0" | `RESULTS_LEDGER.md` row 43c | 30 calls in **10.13 s**, one process | **(b)** | scoped to within-session |
-| 13 | "The reader is genuinely deterministic at temperature 0" | `PILOT_VERDICT.md` L20 | same probe | **(b)** | scoped |
+| 13 | "The reader is genuinely deterministic at temperature 0" | `SCREENED_RESULT.md` L20 | same probe | **(b)** | scoped |
 | 14 | "The endpoint **is** deterministic" | `POSITION_EFFECT.md` L11-13 | same probe | **(b)** | scoped |
 | 15 | "The reader is deterministic at temperature 0, so the residual variance is exactly zero" | `ADDITIVE_NULL_AND_DECOMPOSITION.md` L47-49 | 0/1,157 replicate disagreement, replicates **≤16 s apart** | **(b)** | scoped; the identifiability conclusion is unchanged |
 | 16 | `F_exec = 0`, "real temperature-0 determinism" | `docs/hf_card/README.md` §11 | same | **(b)** | scoped |
 | 17 | "The reader is deterministic at temperature 0 — verified 6/6 byte-identical" | `main.tex` L798-801 (comment) | determinism probe | **(b)** | scoped |
 | 18 | "our reader is deterministic" | `main.tex` L761 | 0/1,157 | **(b)** | scoped to within-session |
-| 19 | `F_judge = 0/240` | `F_JUDGE_MEASUREMENT.md`; `HANDOFF_CURRENT.md` L422 | 408 judge calls, one run | **(d)** → **(a)** | the doc is exemplary about *what kind* of zero this is but never says **when**; session scope added |
-| 20 | Gemma "verified deterministic, 3/3 byte-identical" | `GEMMA_ENDPOINT_PROBE.md` L26, L197-198 | 3 calls, one probe | **(b)** | scoped — note Gemma later measured 0/1,124 cross-session, so this one *does* generalise, but that is a **second** measurement, not this one |
+| 19 | `F_judge = 0/240` | `F_JUDGE_MEASUREMENT.md`; `REPRODUCIBILITY.md` L422 | 408 judge calls, one run | **(d)** → **(a)** | the doc is exemplary about *what kind* of zero this is but never says **when**; session scope added |
+| 20 | Gemma "verified deterministic, 3/3 byte-identical" | `READER_TRANSFER_RESULT.md` L26, L197-198 | 3 calls, one probe | **(b)** | scoped — note Gemma later measured 0/1,124 cross-session, so this one *does* generalise, but that is a **second** measurement, not this one |
 | 21 | `reasoning_effort` inert, "determinism control (3/3 identical)" | `MODEL_ARMS.md` L59 | same probe | **(b)** | scoped |
 | 22 | **Reader-transfer WITHOUT-arm change is "a weaker reader"** | `READER_TRANSFER_RESULT.md`; `main.tex` §readertransfer; `\rgWithoutDelta` | gpt-oss **2026-09-29/09-30** vs Gemma **2026-10-01** | **(c), unlabelled** | 🔴 **the largest finding of this sweep — see §2** |
 

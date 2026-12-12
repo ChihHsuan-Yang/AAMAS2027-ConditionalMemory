@@ -110,7 +110,7 @@ than silently contaminating it.
 
 **We do not relax the discriminativeness threshold to inflate the denominator.** A looser
 threshold readmits the non-discriminative flag already shown to fire on unpaired memories
-at ratio 0.995 (`docs/PAIRING_VERDICT.md`). A larger contaminated denominator is worse than
+at ratio 0.995 (`docs/SCREENED_RESULT.md`). A larger contaminated denominator is worse than
 a smaller honest one.
 
 ## Design consequences

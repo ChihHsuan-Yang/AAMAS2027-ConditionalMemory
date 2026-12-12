@@ -226,7 +226,7 @@ script prints them.
 
 ---
 
-## 7. For `docs/DEFECT_REGISTER.md`
+## 7. For `docs/INVALID_AND_SUPERSEDED.md`
 
 > **A zero that is a property of the instrument's determinism, not of the
 > thing being measured.** `F_judge = 0` over 240 re-scorings looks like

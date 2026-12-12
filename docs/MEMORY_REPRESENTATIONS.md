@@ -134,7 +134,7 @@ A frontier that omits formation cost flatters B and C.
 
 Structured spent **3.8× more reasoning tokens** than summary (829 vs 216) for a *shorter*
 output — the JSON constraint is paid for in reasoning, which on Metis is visible only
-because it reports `completion_tokens_details` (the deciding factor in `CLUSTER_DECISION.md`).
+because it reports `completion_tokens_details` (the deciding factor in `REPRODUCIBILITY.md`).
 
 ### Malformed-JSON rate: **0/8 = 0.0%**
 

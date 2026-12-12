@@ -607,3 +607,8 @@ inputs:
 
 A voided artifact must never be the path of least resistance. Keeping it on
 disk as a record is right; leaving it reachable as an input was not.
+
+
+## Django pilot and paired-test scope
+
+The preliminary Django floor pilot measured 25 both-applicable pairs in 17 donor clusters. Four discordant pairs favored the with-memory arm and zero favored the without-memory arm (two-sided exact McNemar p = 0.125). This small pilot does not establish a memory benefit. The [release coverage table](RELEASE_COVERAGE.md) identifies the multi-repository measurement used in the paper.

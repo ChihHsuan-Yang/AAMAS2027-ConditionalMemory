@@ -27,7 +27,7 @@ Both were measured on this machine from the JSONL, not inherited:
 Dev and test ``problem_id`` sets are **disjoint** (15 / 65, overlap 0), so
 donor∈dev and recipient∈test makes the pairing **cross-problem by
 construction**. That was the binding requirement in
-``docs/BENCHMARK_DECISIONS.md``: the within-problem version merely re-measures
+``docs/COVERAGE_MANIFEST.md``: the within-problem version merely re-measures
 the context the official harness already injects.
 
 The three units
@@ -61,7 +61,7 @@ cases** in a subprocess against the official HDF5 targets. It returns
 
 **``None``, never ``0.0``, for an unrunnable or unparseable solution.** Scoring
 an error as zero manufactures harm; this project has hit that defect twice and
-``docs/DEFECT_REGISTER.md`` records it. :class:`ScoreResult` keeps the failure
+``docs/INVALID_AND_SUPERSEDED.md`` records it. :class:`ScoreResult` keeps the failure
 kind so the two are never collapsed.
 
 Provenance
@@ -157,7 +157,7 @@ def load_jsonl(path: str | Path) -> list[dict[str, Any]]:
 
     Never returns ``[]`` for a path that does not exist: an absent input that
     defaults to a plausible empty value is a defect class this project has
-    already been bitten by (``docs/DEFECT_REGISTER.md``).
+    already been bitten by (``docs/INVALID_AND_SUPERSEDED.md``).
     """
     p = Path(path)
     if not p.is_file():
@@ -210,7 +210,7 @@ class SolvedSubproblem:
     """A MEMORY UNIT: one dev subproblem that was solved, and how.
 
     "A reusable helper function plus its procedure" -- the definition fixed in
-    ``docs/BENCHMARK_DECISIONS.md``. The gold code is the helper; the step
+    ``docs/COVERAGE_MANIFEST.md``. The gold code is the helper; the step
     description plus the scientist-written background is the procedure.
 
     Built from a dev row alone. There is no parameter through which a future
@@ -466,7 +466,7 @@ class Relatedness(str, Enum):
     """How close a donor must be to a recipient to be a candidate pair.
 
     Named rather than left implicit in a lambda, because the choice changes the
-    headline N. Measured counts live in ``docs/SCICODE_FEASIBILITY.md``; they
+    headline N. Measured counts live in ``docs/SCICODE_RESULT.md``; they
     are recomputed by :func:`multi_task_report`, never quoted from here.
 
     ``ALL``          every cross-problem pair. The upper bound, and the honest
@@ -841,7 +841,7 @@ def score_solution(
         [str(scicode_src), str(ensure_parse_shim(work))]
         + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     # stderr is CAPTURED, never discarded: suppressing it turns "the module was
-    # absent" into a measured zero (docs/DEFECT_REGISTER.md).
+    # absent" into a measured zero (docs/INVALID_AND_SUPERSEDED.md).
     t0 = _time.monotonic()
     try:
         proc = subprocess.run([str(python), str(prog)], capture_output=True,

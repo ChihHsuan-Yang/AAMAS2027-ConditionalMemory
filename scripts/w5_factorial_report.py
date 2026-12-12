@@ -375,7 +375,7 @@ def main() -> int:
       f"numbers (max absolute difference {ident['max_abs_difference']:.2e}, holds="
       f"{ident['holds']}). They are reported together with two readings and must "
       f"**never** be cited as two routes that agree — that would be this project's "
-      f"own \"two routes converged\" defect (`docs/DEFECT_REGISTER.md`).")
+      f"own \"two routes converged\" defect (`docs/INVALID_AND_SUPERSEDED.md`).")
     P("")
     P(f"> ⚠️ **An erratum against this project's own precommitment, recorded rather "
       f"than smoothed.** `docs/WRITER_FACTORIAL_PRECOMMITMENT.md` stated this "

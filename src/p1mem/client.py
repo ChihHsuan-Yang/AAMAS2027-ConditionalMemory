@@ -237,7 +237,7 @@ class P1Client:
         self.max_backoff_s = max_backoff_s
         self.timeout_s = timeout_s
         # Advisory: the measured safe ceiling is 16 on Metis
-        # (docs/ENDPOINT_THROUGHPUT.md). The semaphore makes the limit BIND
+        # (docs/REPRODUCIBILITY.md). The semaphore makes the limit BIND
         # here rather than merely being recorded in a config field.
         self._sem = threading.Semaphore(max_concurrency)
         self.max_concurrency = max_concurrency
@@ -412,7 +412,7 @@ class P1Client:
 
         THREE observables, because `finish_reason == "length"` is a property
         of a SERVER'S REPORTING, not of truncation -- the third disguise of
-        defect #16 (docs/DEFECT_REGISTER.md):
+        defect #16 (docs/INVALID_AND_SUPERSEDED.md):
 
         1. ``finish_reason == "length"``  -- the documented signal;
         2. ``usage.stop_reason == "length"`` -- the same fact in the other

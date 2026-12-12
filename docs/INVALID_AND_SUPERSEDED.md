@@ -46,4 +46,4 @@ three scripts now refuse the file **by name**.
    error, a truncation and an unavailable scorer are all *unscorable*.
 3. **Check `_VOID_`/`v1` by name, not by glob** — `results/swebench/representations_*.json`
    sweeps in the voided file and changes the demoted-zero count.
-4. Full defect history, 30+ entries: [`DEFECT_REGISTER.md`](DEFECT_REGISTER.md).
+4. Full defect history, 30+ entries: [`INVALID_AND_SUPERSEDED.md`](INVALID_AND_SUPERSEDED.md).

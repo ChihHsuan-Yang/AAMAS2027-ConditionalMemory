@@ -446,7 +446,7 @@ def figure4_data(
         "flags": flags,
         "framing_note": "prereg section 8: frame as MEASUREMENT, not discovery. "
                         "'Relevance is not utility' is stated in prior abstracts; cite "
-                        "them (docs/LITERATURE_BOUNDARY.md).",
+                        "them (docs/RELEASE_COVERAGE.md).",
     }
 
 

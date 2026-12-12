@@ -3,7 +3,7 @@
 Two things these tests are FOR, beyond ordinary coverage:
 
 1. **Pinning the selection verdict to the code.** The numbers in
-   ``docs/SWEBENCH_FEASIBILITY.md`` justified replacing BEAM. They were first
+   ``docs/SWEBENCH_MULTIREPO.md`` justified replacing BEAM. They were first
    computed ad hoc, then again through the adapter. ``test_reproduces_*``
    asserts the adapter agrees, so a refactor that changes the pairing rule
    fails loudly instead of quietly invalidating the verdict.

@@ -86,7 +86,7 @@ STRATA = ("BEARING", "MATCHED_CONTROL")
 K_FILLER = 4
 
 #: One condition id per (representation, reader). NEVER a backfill of the
-#: gpt-oss condition: docs/MODEL_ARMS.md and docs/CLUSTER_DECISION.md both
+#: gpt-oss condition: docs/MODEL_ARMS.md and docs/REPRODUCIBILITY.md both
 #: require a new reader to be a NEW ARM, labelled, never pooled.
 CONDITION_ID = {
     "raw": "lmev2_raw_metis_gemma4_31B_smoke_v1",

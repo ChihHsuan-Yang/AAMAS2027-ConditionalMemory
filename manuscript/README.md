@@ -1,10 +1,6 @@
 # Manuscript source
 
-LaTeX source of **What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent
-Memory** (preprint, October 2026; not accepted). Exported from the authors' Overleaf project on
-2026-11-06. This is the source of the release PDF at [`../website/paper.pdf`](../website/paper.pdf).
-
-The older single-file snapshot in [`../paper/`](../paper/) is superseded; do not use it.
+Source of the [released preprint](https://arxiv.org/abs/2611.03930), including the supplement. [Download the PDF](../website/paper.pdf).
 
 ## Build
 
@@ -29,10 +25,6 @@ font-expansion error.
 | `xref/` | Static label tables, so the paper and the supplement each compile alone |
 | `p1refs.bib` | References |
 
-## What is not here
+## Verify the results
 
-The comments in `main.tex` and the macro files name generator scripts that are not in this repository
-(`tools/build.sh`, `tools/make_results_figure.py`, `scripts/audit_claims.py`). The macros are therefore
-the checked-in record of the numbers, not something this repository regenerates. To check the numbers
-against the data, use [`../docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md) and
-[`../docs/RELEASE_COVERAGE.md`](../docs/RELEASE_COVERAGE.md).
+The number macros are included in the source. See the [reproduction guide](../docs/REPRODUCIBILITY.md) for offline checks and the [release coverage table](../docs/RELEASE_COVERAGE.md) for figure-specific inputs and limitations.

@@ -160,7 +160,7 @@ All intervals are **task-clustered** bootstrap (10,000 resamples), because cells
 | **SAME-FAMILY** (oss/oss, gem/gem) − (oss/gem, gem/oss) | 268 | 34 | +0.0037 | [-0.0147, +0.0226] | no |
 | **INTERACTION** | 268 | 34 | +0.0075 | [-0.0293, +0.0451] | no |
 
-🔴 **SAME-FAMILY and INTERACTION are one quantity, not two.** SAME-FAMILY ≡ **+**½ × INTERACTION by construction; verified on these numbers (max absolute difference 0.00e+00, holds=True). They are reported together with two readings and must **never** be cited as two routes that agree — that would be this project's own "two routes converged" defect (`docs/DEFECT_REGISTER.md`).
+🔴 **SAME-FAMILY and INTERACTION are one quantity, not two.** SAME-FAMILY ≡ **+**½ × INTERACTION by construction; verified on these numbers (max absolute difference 0.00e+00, holds=True). They are reported together with two readings and must **never** be cited as two routes that agree — that would be this project's own "two routes converged" defect (`docs/INVALID_AND_SUPERSEDED.md`).
 
 > ⚠️ **An erratum against this project's own precommitment, recorded rather than smoothed.** `docs/WRITER_FACTORIAL_PRECOMMITMENT.md` stated this identity as "−½ × INTERACTION". **That sign is wrong**; it is +½. Checked against the precommitted minus sign on these same numbers, the residual is 2.0000 (holds=False). **Neither quantity's definition changed** — both are computed exactly as pre-registered; only the prose claim about their relationship was wrong. It was caught by the constructed-ground-truth control below, which predicts same-family from a KNOWN interaction and disagreed with the document. A stated identity that is believed rather than machine-checked is exactly the shape this register keeps catching.
 

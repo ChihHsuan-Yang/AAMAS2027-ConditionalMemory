@@ -50,8 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bh-q", type=float, default=0.10)
     ap.add_argument("--allow-pooling", action="store_true",
                     help="pool rows spanning multiple clusters/verifiers. Records the "
-                         "heterogeneity as a flag on every estimate. Needs a reason in "
-                         "docs/DECISION_LOG.md.")
+                         "heterogeneity as a flag on every estimate. Document the reason in "
+                         "the analysis output.")
     ap.add_argument("--figures", action="store_true", help="also render PNGs")
     args = ap.parse_args(argv)
 

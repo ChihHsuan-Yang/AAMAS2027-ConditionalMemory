@@ -50,7 +50,7 @@ Per representation, on the cells interpretable under **both** readers. ΔU is th
 
 Cell-level intervals (not clustered) are in the artifact; the **task-clustered** interval governs, because cells repeat within tasks and a cell-level interval would treat repeated views of one task as independent draws.
 
-> ⚠️ **The 34.6% "third of all cells on ten tasks" figure is pooled over RANDOM and is not true of this cell set.** `CONTRAST_FRAMING.md` already makes that correction per stratum (BEARING 38.8%, MATCHED_CONTROL 19.9%); re-derived on the two combined, which is the set used here: 285 cells over 126 tasks, top ten tasks hold **60 cells = 21.1%**, max 7 on any one task. Clustering still governs — 4.75 cells per memory, up to 18 on one — but BEARING↔MC is close to robust to task clustering by construction, and the honest statement is that the clustered interval is reported because it is the conservative one, not because this set is severely concentrated.
+> ⚠️ **The 34.6% "third of all cells on ten tasks" figure is pooled over RANDOM and is not true of this cell set.** `SCREENED_RESULT.md` already makes that correction per stratum (BEARING 38.8%, MATCHED_CONTROL 19.9%); re-derived on the two combined, which is the set used here: 285 cells over 126 tasks, top ten tasks hold **60 cells = 21.1%**, max 7 on any one task. Clustering still governs — 4.75 cells per memory, up to 18 on one — but BEARING↔MC is close to robust to task clustering by construction, and the honest statement is that the clustered interval is reported because it is the conservative one, not because this set is severely concentrated.
 
 ## The quantity the paper actually reports
 
@@ -93,7 +93,7 @@ Each reader is labelled under the pre-registered §4 rule against **its own** me
 
 ## Does the near-absence of harm transfer?
 
-`docs/THE_HONEST_HEADLINE.md`'s sharpest claim is that **where a memory bears on a task it helps, and harm is nearly absent** — on gpt-oss, 2 negative BEARING cells of 139. Re-asked of a second reader, on the matched BEARING cells:
+`docs/SCREENED_RESULT.md`'s sharpest claim is that **where a memory bears on a task it helps, and harm is nearly absent** — on gpt-oss, 2 negative BEARING cells of 139. Re-asked of a second reader, on the matched BEARING cells:
 
 | representation | BEARING cells | gpt-oss negative | Gemma negative | negative under BOTH | Gemma-only negative |
 |---|---:|---:|---:|---:|---:|
@@ -215,7 +215,7 @@ The first execution attempt was **killed at 600/3,388 calls**. Under 16-worker l
 
 This is defect #16 in a **third** disguise, and the single-request probe that found #16 could not have found it: `max_tokens=8` on an idle endpoint returns a clean `finish_reason="length"`. The empty field appears only at concurrency on long prompts.
 
-The guard now tests three observables, the third of which — `completion_tokens >= max_tokens` — cannot be misreported without the server also misreporting its own token count. **Across 11,693 `gpt-oss-120b` rows in every shipped cache the widened detector flags exactly the 19 rows the old one flagged**, so the fix cannot have moved a published gpt-oss number. Full account: `docs/DEFECT_REGISTER.md` #20.
+The guard now tests three observables, the third of which — `completion_tokens >= max_tokens` — cannot be misreported without the server also misreporting its own token count. **Across 11,693 `gpt-oss-120b` rows in every shipped cache the widened detector flags exactly the 19 rows the old one flagged**, so the fix cannot have moved a published gpt-oss number. Full account: `docs/INVALID_AND_SUPERSEDED.md` #20.
 
 ## Where the artifacts are
 

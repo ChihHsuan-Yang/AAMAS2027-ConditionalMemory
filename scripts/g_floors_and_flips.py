@@ -116,7 +116,7 @@ def main() -> int:
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=20260929)
     # Pooling across verifier_id is REQUIRED on this benchmark and justified in
-    # docs/DECISION_LOG.md (2026-09-29, G1): the scorer is a property of the
+    # docs/ANALYSIS_PREREGISTRATION.md (2026-09-29, G1): the scorer is a property of the
     # QUESTION, not of an arm, and every dU is a within-task contrast, so no dU
     # ever compares two scorers. verifier_VERSION homogeneity still holds and is
     # still enforced. The flag lands on every estimate.

@@ -48,7 +48,7 @@ def load_memory_records(path: Path | None) -> dict[tuple[str, str], dict[str, An
     LOCATOR, never on ``memory_id``: memory_id is a content hash and so differs across
     representations BY DESIGN, and joining representations on it returns zero rows,
     which reads as "no data" rather than "wrong key". That mistake has been made three
-    times in this project (docs/DEFECT_REGISTER.md); the key here is the locator.
+    times in this project (docs/INVALID_AND_SUPERSEDED.md); the key here is the locator.
     """
     if path is None or not path.exists():
         return {}

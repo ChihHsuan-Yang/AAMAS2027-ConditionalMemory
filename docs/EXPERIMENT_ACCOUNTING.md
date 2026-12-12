@@ -4,7 +4,7 @@
 logged artifact** by `scripts/count_experiment_accounting.py`. Nothing is estimated.
 Where a quantity genuinely cannot be counted it says **`not recoverable from logs`** —
 never a plausible zero, which is this project's most common defect shape
-(`docs/DEFECT_REGISTER.md` #3, #22, #23).
+(`docs/INVALID_AND_SUPERSEDED.md` #3, #22, #23).
 
 **Regenerate, do not hand-edit:**
 
@@ -386,7 +386,7 @@ Stated so nobody later fills these with a plausible number.
 |---|---|
 | what *eligible* means per benchmark | [`COVERAGE_MANIFEST.md`](COVERAGE_MANIFEST.md) (SA-SWE-FINAL owns §3) |
 | which model produced which result | [`MODEL_ARMS.md`](MODEL_ARMS.md) |
-| result → artifact → script → manuscript | [`RESULT_INDEX.md`](RESULT_INDEX.md) |
-| every defect behind a number here | [`DEFECT_REGISTER.md`](DEFECT_REGISTER.md) |
-| the released dataset snapshots | [`DATASET_INDEX.md`](DATASET_INDEX.md) (SA-HF owns) |
-| current state, paths, commands | [`HANDOFF_CURRENT.md`](HANDOFF_CURRENT.md) |
+| result → artifact → script → manuscript | [`RELEASE_COVERAGE.md`](RELEASE_COVERAGE.md) |
+| every defect behind a number here | [`INVALID_AND_SUPERSEDED.md`](INVALID_AND_SUPERSEDED.md) |
+| the released dataset snapshots | [`RELEASE_COVERAGE.md`](RELEASE_COVERAGE.md) (SA-HF owns) |
+| current state, paths, commands | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) |

@@ -3,7 +3,7 @@
 
 WHY THIS EXISTS
 ---------------
-``docs/PAIRING_VERDICT.md``: ``select_pairs`` paired each memory with 8
+``docs/SCREENED_RESULT.md``: ``select_pairs`` paired each memory with 8
 same-domain questions chosen for ``question_type`` SPREAD, with **no
 requirement that the memory bears on the question**. ~95% of cells had no
 plausible relationship, and they diluted the measurement to nothing.

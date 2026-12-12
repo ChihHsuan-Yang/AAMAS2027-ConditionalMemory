@@ -674,10 +674,7 @@ def gate_benchmark_license_agreement(rows: Sequence[dict[str, Any]]) -> None:
 def gate_benchmark_refusal(rows: Sequence[dict[str, Any]]) -> None:
     """GATE 3b: refuse a benchmark whose rows may not be in this dataset at all.
 
-    Three documents (HF_RELEASE_POLICY.md, DATASET_INDEX.md, the data card) each state
-    that the exporter REFUSES BEAM rows. Measured 2026-09-30: it did not. A BEAM row was
-    redacted and accepted, and no test covered it -- a control asserted in prose by
-    three readers and built by none. This is that control.
+    The release terms exclude BEAM even when its text has been redacted.
     """
     hits: list[str] = []
     for i, r in enumerate(rows):

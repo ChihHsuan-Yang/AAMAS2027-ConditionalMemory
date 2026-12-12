@@ -687,7 +687,7 @@ def main() -> int:
     log(f"negative cells by stratum: {negstrat}")
 
     out["harm_on_bearing_cells"] = {
-        "_what": "docs/THE_HONEST_HEADLINE.md reports that where a memory bears "
+        "_what": "docs/SCREENED_RESULT.md reports that where a memory bears "
                  "on a task it HELPS, and harm is nearly absent. This is that "
                  "claim re-asked of a second reader, on the matched cells.",
         "per_representation": harm}

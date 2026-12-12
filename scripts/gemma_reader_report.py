@@ -189,7 +189,7 @@ def main() -> int:
       "and a cell-level interval would treat repeated views of one task as "
       "independent draws.\n")
     w("> ⚠️ **The 34.6% \"third of all cells on ten tasks\" figure is pooled "
-      "over RANDOM and is not true of this cell set.** `CONTRAST_FRAMING.md` "
+      "over RANDOM and is not true of this cell set.** `SCREENED_RESULT.md` "
       "already makes that correction per stratum (BEARING 38.8%, "
       "MATCHED_CONTROL 19.9%); re-derived on the two combined, which is the "
       "set used here: 285 cells over 126 tasks, top ten tasks hold **60 cells "
@@ -274,7 +274,7 @@ def main() -> int:
     H = A.get("harm_on_bearing_cells", {}).get("per_representation", {})
     if H:
         w("## Does the near-absence of harm transfer?\n")
-        w("`docs/THE_HONEST_HEADLINE.md`'s sharpest claim is that **where a "
+        w("`docs/SCREENED_RESULT.md`'s sharpest claim is that **where a "
           "memory bears on a task it helps, and harm is nearly absent** — on "
           "gpt-oss, 2 negative BEARING cells of 139. Re-asked of a second "
           "reader, on the matched BEARING cells:\n")
@@ -494,7 +494,7 @@ def main() -> int:
       "server also misreporting its own token count. **Across 11,693 "
       "`gpt-oss-120b` rows in every shipped cache the widened detector flags "
       "exactly the 19 rows the old one flagged**, so the fix cannot have moved a "
-      "published gpt-oss number. Full account: `docs/DEFECT_REGISTER.md` #20.\n")
+      "published gpt-oss number. Full account: `docs/INVALID_AND_SUPERSEDED.md` #20.\n")
 
     w("## Where the artifacts are\n")
     w("`results/**` is gitignored — raw endpoint outputs are large and the "

@@ -5,7 +5,7 @@
 2 replicates, **960 rows written / 0 rejected**.
 Artifacts: `results/deltau_official/cells.jsonl`; summaries in `results/ledgers/h_*.json`.
 
-`docs/PILOT_VERDICT.md` §5 ordered this run on the reasoning that our hand-written prompt
+`docs/SCREENED_RESULT.md` §5 ordered this run on the reasoning that our hand-written prompt
 made the reader always guess, and that a guessing model sits at its guessing floor. **That
 reasoning is refuted by the run it ordered.**
 
@@ -83,7 +83,7 @@ neither lifts the arm off the floor.
 
 ## 4. 🔴 Instrument defect: "variance shares all 0.0000" was never measured
 
-`docs/PILOT_VERDICT.md` reported *"variance shares all 0.0000"* and RESULTS_LEDGER row 54
+`docs/SCREENED_RESULT.md` reported *"variance shares all 0.0000"* and RESULTS_LEDGER row 54
 carried it as VERIFIED. Re-derived from
 `results/deltau_pilot/analysis/03_variance_decomposition.json`:
 

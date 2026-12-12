@@ -89,7 +89,7 @@ UTILITY_LABEL_RULE_VERSION = "prereg_v1_ci_and_floor"
 # Canonical operational error codes. A reasoning model can spend its whole max_tokens
 # budget on reasoning and return content=null with finish_reason="length". That is an
 # ERROR, never a scored outcome: scoring it would read as a wrong answer, drive
-# delta_utility negative, and MANUFACTURE a harmful memory. See docs/CLUSTER_DECISION.md.
+# delta_utility negative, and MANUFACTURE a harmful memory. See docs/REPRODUCIBILITY.md.
 ERROR_EMPTY_OUTPUT_FINISH_LENGTH = "empty_output_finish_length"
 
 # 2026-09-30: a truncation whose content is NOT empty. On gpt-oss the budget is
@@ -114,7 +114,7 @@ ERROR_CODES: tuple[str, ...] = (
     "endpoint_unavailable",
 )
 
-# docs/CLUSTER_DECISION.md: the SAME logical model is named differently per cluster, and
+# docs/REPRODUCIBILITY.md: the SAME logical model is named differently per cluster, and
 # the naming asymmetry is REAL. A client or validator that "helpfully" normalizes these
 # together would merge two experimental arms. This table is used to DETECT normalization,
 # never to perform it.
@@ -122,7 +122,7 @@ CLUSTER_MODEL_NAMING: dict[str, tuple[str, ...]] = {
     # 2026-09-30: gemma-4-31B-it added on metis, google/gemma-4-31B-it on sophia.
     # The asymmetry here is the SAME shape as gpt-oss's and is just as real: the
     # bare id 404s on sophia and the prefixed id 404s on metis (both measured,
-    # docs/GEMMA_ENDPOINT_PROBE.md section 2), so a validator that normalised
+    # docs/READER_TRANSFER_RESULT.md section 2), so a validator that normalised
     # them would merge two serving stacks that return DIFFERENT TEXT for
     # identical input.
     #
@@ -146,7 +146,7 @@ CLUSTER_MODEL_NAMING: dict[str, tuple[str, ...]] = {
 # that established it, and a run script asks for an arm by name.
 #
 # 🔴 EVERY FIELD BELOW IS A MEASUREMENT, NOT A PREFERENCE. Changing one
-# defines a NEW arm (docs/CLUSTER_DECISION.md); it is never a backfill.
+# defines a NEW arm (docs/REPRODUCIBILITY.md); it is never a backfill.
 
 
 class ReaderArmError(ValueError):
@@ -163,7 +163,7 @@ class ReaderArmError(ValueError):
 #:
 #: ``reports_reasoning_tokens`` is a property of the MODEL, not the cluster.
 #: Metis reports them for gpt-oss-120b and does NOT report them for
-#: gemma-4-31B-it -- measured, see docs/GEMMA_ENDPOINT_PROBE.md section 6.
+#: gemma-4-31B-it -- measured, see docs/READER_TRANSFER_RESULT.md section 6.
 #: The older cluster-keyed CLUSTER_REPORTS_REASONING_TOKENS cannot express
 #: that, which is why this field exists; see the note on that constant.
 #:
@@ -191,7 +191,7 @@ READER_ARMS: dict[str, dict[str, Any]] = {
         "reports_reasoning_tokens": True,
         "truncation_is_always_an_error": False,
         "_evidence": (
-            "docs/CLUSTER_DECISION.md + docs/ENDPOINT_THROUGHPUT.md. 16 workers: "
+            "docs/REPRODUCIBILITY.md + docs/REPRODUCIBILITY.md. 16 workers: "
             "zero failures across 316 requests; 429 appears at 24. The frozen "
             "primary arm; A1-A3, B1-B3, C1-C3 all ran under it."),
     },
@@ -213,7 +213,7 @@ READER_ARMS: dict[str, dict[str, Any]] = {
         "reports_reasoning_tokens": False,
         "truncation_is_always_an_error": True,
         "_evidence": (
-            "docs/GEMMA_ENDPOINT_PROBE.md. 16 workers: 252/252 clean at <=16, "
+            "docs/READER_TRANSFER_RESULT.md. 16 workers: 252/252 clean at <=16, "
             "25.00% 429 at 24, 71.88% at 32 (ladder auto-aborted); 74.0/min "
             "sustained over 6 waves at the real 25,176-token shape."),
     },
@@ -238,7 +238,7 @@ READER_ARMS["gemma_sophia_failover"] = {
     "reports_reasoning_tokens": False,
     "truncation_is_always_an_error": True,
     "_evidence": (
-        "docs/GEMMA_ENDPOINT_PROBE.md section 3. NOT throughput-measured; "
+        "docs/READER_TRANSFER_RESULT.md section 3. NOT throughput-measured; "
         "max_workers is inherited and must be re-measured before use."),
 }
 
@@ -628,7 +628,7 @@ _SPEC: tuple[tuple[str, str, str, bool, bool, str], ...] = (
      "Version tag of the reader prompt scaffold. Identical across both arms."),
     ("reader_reasoning_effort", "execution", "str", False, False,
      "ADDED at Master Agent request (populator: client, from the pinned config). "
-     "reasoning_effort actually sent, e.g. 'low' (pinned, docs/CLUSTER_DECISION.md). "
+     "reasoning_effort actually sent, e.g. 'low' (pinned, docs/REPRODUCIBILITY.md). "
      "EXPERIMENTAL IDENTITY and cost driver in one: reasoning tokens are drawn from the "
      "SAME max_tokens budget as the answer, so effort changes both what the model can say "
      "and what the cell costs. Never null; a model with no effort control records "
@@ -676,7 +676,7 @@ _SPEC: tuple[tuple[str, str, str, bool, bool, str], ...] = (
      "ADDED at Master Agent request (populator: client, from "
      "completion_tokens_details.reasoning_tokens). Reasoning tokens consumed, both arms. "
      "NULL MEANS 'NOT REPORTED BY THIS CLUSTER', NOT ZERO -- Metis reports it, Sophia "
-     "omits completion_tokens_details entirely (docs/CLUSTER_DECISION.md). Conflating "
+     "omits completion_tokens_details entirely (docs/REPRODUCIBILITY.md). Conflating "
      "absent with zero has burned this project before; the validator rejects 0 on a "
      "cluster known not to report, and any aggregate must exclude nulls from the "
      "denominator rather than summing them as zeros."),
@@ -894,7 +894,7 @@ _SPEC: tuple[tuple[str, str, str, bool, bool, str], ...] = (
      "NEVER DROP)\n"
      "   'caveat': str}                 -- the instrument's known weakness, carried "
      "WITH the evidence.\n"
-     "The caveat travels inside the field on purpose: docs/PAIRING_VERDICT.md records "
+     "The caveat travels inside the field on purpose: docs/SCREENED_RESULT.md records "
      "that the as-shipped leakage_flag fires on a memory the task was NEVER PAIRED WITH "
      "at ratio 0.995, and a conclusion was once drawn from that defective instrument. A "
      "caveat in a doc the reader may not open is a caveat that does not travel."),
@@ -1032,7 +1032,7 @@ NON_NULLABLE_IDENTITY: tuple[str, ...] = (
 )
 
 # Which clusters report completion_tokens_details.reasoning_tokens (measured by C,
-# frozen in docs/CLUSTER_DECISION.md). Used ONLY to tell "absent" from "zero":
+# frozen in docs/REPRODUCIBILITY.md). Used ONLY to tell "absent" from "zero":
 #   reasoning_tokens is null  and cluster reports     -> suspicious, flagged
 #   reasoning_tokens is 0     and cluster does NOT report -> REJECTED (absent as zero)
 #
@@ -1050,7 +1050,7 @@ CLUSTER_REPORTS_REASONING_TOKENS: dict[str, bool] = {
     "sophia": False,
 }
 
-# The frozen main arm (docs/CLUSTER_DECISION.md). Recorded here so a row can be checked
+# The frozen main arm (docs/REPRODUCIBILITY.md). Recorded here so a row can be checked
 # against the decision without a human re-reading the doc. Rows OUTSIDE this identity are
 # legal -- Sophia is a designated failover arm -- but they are a DIFFERENT arm and the
 # validator says so rather than silently pooling them.
@@ -1139,7 +1139,7 @@ WITHHELD_SENTINEL = "__WITHHELD_SEE_LICENSE__"
 #:
 #: It is also NOT a digest. A digest asserts "here is a fingerprint of the
 #: text"; this asserts "there is no text to fingerprint". A digest would be
-#: worse than absence (docs/DEFECT_REGISTER.md: a hash is a verifier, not a
+#: worse than absence (docs/INVALID_AND_SUPERSEDED.md: a hash is a verifier, not a
 #: recovery); this is absence, said out loud.
 #:
 #: USING IT IS GATED ON EVIDENCE, not on a caller's say-so. ``validate.py``
@@ -1521,7 +1521,7 @@ BEARING_SCREEN_CAVEAT = (
     "The screen is content-only and no reward enters it, so the BEARING vs "
     "MATCHED_CONTROL contrast is not circular. But 'bears' here means a deterministic "
     "content detector singled this memory out of its same-domain pool -- it is OUR "
-    "operationalization, not a natural or annotated relation. docs/PAIRING_VERDICT.md "
+    "operationalization, not a natural or annotated relation. docs/SCREENED_RESULT.md "
     "records that the UNSCREENED leakage_flag fires on a memory the task was never "
     "paired with at ratio 0.995, and a wrong conclusion was once drawn from it; the "
     "discriminativeness ratio, not the bare flag, is what carries the information."

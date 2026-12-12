@@ -152,4 +152,4 @@ Joining Raw to Summary on `memory_id` returns **zero paired memories**, which re
 data" rather than "wrong key". The correct join is **`memory_unit_locator`**.
 
 This is the third time the `memory_id`/locator ambiguity has produced a silent zero in this
-project. See `docs/DEFECT_REGISTER.md`.
+project. See `docs/INVALID_AND_SUPERSEDED.md`.

@@ -596,9 +596,9 @@ if _floor2.is_file():
           if _n else 1.0)
     check("discordant pairs (WITH-better, WITHOUT-better)", (_b, _c), (4, 0))
     check("McNemar exact p does NOT reach significance", round(min(_p, 1.0), 4), 0.125)
-    check("no significance is claimed for DeltaU in the decision doc",
-          "p = 0.125" in _bc if (_bc := (REPO / "docs/BENCHMARK_C_DECISION.md").read_text()
-                                 if (REPO / "docs/BENCHMARK_C_DECISION.md").is_file()
+    check("Django pilot reports its exact paired test",
+          "p = 0.125" in _bc if (_bc := (REPO / "docs/SWEBENCH_MULTIREPO.md").read_text()
+                                 if (REPO / "docs/SWEBENCH_MULTIREPO.md").is_file()
                                  else "") else False, True)
     # Coverage: the floor number is a django number and must say so.
     _repos = sorted({c["repo"] for c in _fc})
@@ -843,7 +843,7 @@ else:
     print("  SKIP  writer-factorial artifact not present")
 
 print("== Withdrawn / superseded figures must not reappear ==")
-# SA-FINAL-AUDIT. docs/RESULT_INDEX.md section G lists figures that may not be
+# SA-FINAL-AUDIT. docs/RELEASE_COVERAGE.md section G lists figures that may not be
 # quoted. Only one was mechanically enforced (the 267-edge basis). These are
 # the rest, each pinned to the artifact that supersedes it.
 if _mtex.is_file():

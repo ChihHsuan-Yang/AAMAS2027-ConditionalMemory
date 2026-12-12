@@ -29,7 +29,7 @@ from typing import Any, Callable, Iterable, Mapping, Sequence
 import numpy as np
 
 # Default RNG seed. Fixed so every reported number is reproducible; changing it is a
-# change to the analysis and belongs in docs/DECISION_LOG.md.
+# change to the analysis and must be documented alongside the resulting estimates.
 DEFAULT_SEED = 20260929
 DEFAULT_N_BOOT = 2000
 DEFAULT_ALPHA = 0.05

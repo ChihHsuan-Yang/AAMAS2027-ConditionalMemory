@@ -78,6 +78,6 @@ field separates rather than printing one value everywhere.
 
 The zeros are the same phenomenon the paper documents from two other directions:
 memory–task bearing is scarce (`BEARING_SCARCITY.md`), and unscreened cells fail in both
-arms (`PILOT_VERDICT.md`). A memory that contributes zero to the paired test is a memory
+arms (`SCREENED_RESULT.md`). A memory that contributes zero to the paired test is a memory
 whose tasks the reader could not solve either way. **That is a finding about the corpus and
 the reader, not a nuisance to be averaged over silently.**
